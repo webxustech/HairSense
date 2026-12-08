@@ -1,0 +1,470 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Color Tokens (DESIGN.md §2.1 — 14-Token Contrast Ladder) */
+  --color-hs-surface: #f8f7fa;
+  --color-hs-surface-alt: #eeebf2;
+  --color-hs-surface-pure: #ffffff;
+  --color-hs-border: #ddd8e6;
+
+  --color-hs-indigo: #30295d;
+  --color-hs-indigo-950: #1c1738;
+  --color-hs-indigo-800: #3d3573;
+
+  --color-hs-muted: #645d78;
+  --color-hs-muted-light: #b8b1c7;
+
+  --color-hs-rose: #ed2e59;
+  --color-hs-rose-dark: #c82148;
+  --color-hs-rose-soft: #f58da5;
+
+  /* Typography */
+  --font-sans: "General Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Exact Scissor Editorial Radii (Audited 1:1 from scissor.framer.website) */
+  --radius-hs-xs: 2px;
+  --radius-hs-sm: 2px;
+  --radius-hs-md: 4px;
+  --radius-hs-lg: 4px;
+
+  /* Exact Scissor Responsive Breakpoints (Tablet: 810px, Desktop: 1200px) */
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+}
+
+:root {
+  --hs-surface: #f8f7fa;
+  --hs-surface-alt: #eeebf2;
+  --hs-surface-pure: #ffffff;
+  --hs-border: #ddd8e6;
+  --hs-indigo: #30295d;
+  --hs-indigo-950: #1c1738;
+  --hs-indigo-800: #3d3573;
+  --hs-muted: #645d78;
+  --hs-muted-light: #b8b1c7;
+  --hs-rose: #ed2e59;
+  --hs-rose-dark: #c82148;
+  --hs-rose-soft: #f58da5;
+  --hs-glass-strong: rgba(248, 247, 250, 0.24);
+  --hs-glass-subtle: rgba(248, 247, 250, 0.12);
+  --hs-nav-glass: rgba(28, 23, 56, 0.84);
+
+  /* Exact Scissor directional hero overlays (keeps right/center photography luminous) */
+  --hs-hero-scrim-left: linear-gradient(90deg, rgba(28, 23, 56, 0.72) 0%, rgba(28, 23, 56, 0) 70%);
+  --hs-hero-scrim-bottom: linear-gradient(0deg, rgba(28, 23, 56, 0.55) 0%, rgba(28, 23, 56, 0) 45%);
+  --hs-hero-scrim-top: linear-gradient(180deg, rgba(28, 23, 56, 0.30) 0%, rgba(28, 23, 56, 0) 28%);
+
+  /* Exact Scissor Page Hero top-and-bottom vertical shade (YNSB4JGge.B_DPggML.mjs) */
+  --hs-page-hero-shade-mobile: linear-gradient(180deg, #1c1738 0%, rgba(28, 23, 56, 0) 20%, rgba(28, 23, 56, 0) 24%, #1c1738 72%);
+  --hs-page-hero-shade-desktop: linear-gradient(180deg, #1c1738 0%, rgba(28, 23, 56, 0) 26%, rgba(28, 23, 56, 0) 34%, #1c1738 92%);
+
+  /* Exact Scissor expanding panel bottom-only gradient (35% -> 100%, 0.72) */
+  --hs-panel-scrim: linear-gradient(180deg, rgba(28, 23, 56, 0) 35%, rgba(28, 23, 56, 0.72) 100%);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--hs-surface);
+    color: var(--hs-indigo);
+    /* overflow-x: clip preserves position: sticky inside YourVisitSection & WhyHairSenseSection */
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--hs-surface);
+    color: var(--hs-indigo);
+    overflow-x: clip;
+  }
+
+  /* Accessible focus-visible baseline (DESIGN.md §9) */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--hs-indigo);
+    outline-offset: 2px;
+  }
+
+  .on-dark :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-color: var(--hs-rose);
+  }
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Exact Scissor Container Architecture */
+.hs-outer {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.hs-inner {
+  width: 100%;
+  max-width: 1224px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 810px) {
+  .hs-outer,
+  .hs-inner {
+    padding-inline: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hs-outer,
+  .hs-inner {
+    padding-inline: 40px;
+  }
+}
+
+/* Exact Scissor Editorial Section Rhythm */
+.hs-band-major {
+  padding-block: 80px;
+}
+
+.hs-band {
+  padding-block: 64px;
+}
+
+@media (min-width: 810px) {
+  .hs-band-major {
+    padding-block: 100px;
+  }
+  .hs-band {
+    padding-block: 80px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hs-band-major {
+    padding-block: 140px;
+  }
+  .hs-band {
+    padding-block: 100px;
+  }
+}
+
+/* =========================================================================
+   EXACT 12-LEVEL SCISSOR TYPOGRAPHY SCALE (Audited 1:1 from scissor.framer.website)
+   Desktop (>=1200px) / Tablet (810-1199px) / Mobile (<810px)
+   ========================================================================= */
+
+/* 1. Hero Display H1 (preset-15oyzaj): 112 / 84 / fluid 42-54 on mobile */
+.type-display {
+  font-size: clamp(42px, 11.5vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 810px) {
+  .type-display {
+    font-size: 84px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-display {
+    font-size: 112px;
+  }
+}
+
+/* 1b. Inner Page Hero Display H1 (presets 1kiw2df / 1n1gnu2): 80 / 64 / 44 */
+.type-page-hero {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+@media (min-width: 810px) {
+  .type-page-hero {
+    font-size: 64px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-page-hero {
+    font-size: 80px;
+  }
+}
+
+.hs-page-hero-shade {
+  background: var(--hs-page-hero-shade-mobile);
+  opacity: 0.94;
+}
+
+@media (min-width: 810px) {
+  .hs-page-hero-shade {
+    background: var(--hs-page-hero-shade-desktop);
+    opacity: 0.92;
+  }
+}
+
+/* Mobile only (<810px): extend Hero image card slightly past 100dvh/100lvh
+   so ONLY the Hero image card is visible on page reload — Service Ticker stays completely below the fold */
+.hs-hero-viewport {
+  height: calc(100vh + 24px);
+  height: calc(100lvh + 24px);
+  height: calc(100dvh + 24px);
+  min-height: 620px;
+}
+
+@media (min-width: 810px) {
+  .hs-hero-viewport {
+    height: 100dvh;
+    min-height: 760px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hs-hero-viewport {
+    height: 100vh;
+    min-height: 860px;
+  }
+}
+
+.hs-hero-frame-pad {
+  padding: 92px 18px 40px;
+}
+
+@media (min-height: 760px) and (max-width: 809.98px) {
+  .hs-hero-frame-pad {
+    padding: 112px 20px 44px;
+  }
+}
+
+@media (min-width: 810px) {
+  .hs-hero-frame-pad {
+    padding: 150px 32px 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hs-hero-frame-pad {
+    padding: 168px 48px 44px;
+  }
+}
+
+/* 2. Section Heading H2 (preset-7zb1p): 64 / 50 / 38 */
+.type-h2 {
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 810px) {
+  .type-h2 {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h2 {
+    font-size: 64px;
+  }
+}
+
+/* 3. Category / Feature Heading H3-lg (preset-1fitxwk): 44 / 36 / 30 */
+.type-h3-lg {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+@media (min-width: 810px) {
+  .type-h3-lg {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h3-lg {
+    font-size: 44px;
+  }
+}
+
+/* 4. Editorial Statement / Review Quote (preset-pkflip): 40 / 32 / 26 */
+.type-statement {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (min-width: 810px) {
+  .type-statement {
+    font-size: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-statement {
+    font-size: 40px;
+  }
+}
+
+/* 5. Ticker & Step Heading H3 (preset-18z0xvi): 30 / 26 / 22 */
+.type-h3 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 810px) {
+  .type-h3 {
+    font-size: 26px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h3 {
+    font-size: 30px;
+  }
+}
+
+/* 6. Item / Stylist / FAQ / Card Title H4 (preset-1ivnrcx): 26 / 24 / 22 */
+.type-h4 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 810px) {
+  .type-h4 {
+    font-size: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-h4 {
+    font-size: 26px;
+  }
+}
+
+/* 7. Price & Emphasis Label (preset-u0ai7f): 22 / 21 / 20 */
+.type-price {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 810px) {
+  .type-price {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-price {
+    font-size: 22px;
+  }
+}
+
+/* 8. Lead Copy & Studio Detail Values (preset-sazdse): 18 / 17 / 16 */
+.type-lead {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+@media (min-width: 810px) {
+  .type-lead {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .type-lead {
+    font-size: 18px;
+  }
+}
+
+/* 9. Standard Body Copy (preset-1i9yw26): 16px */
+.type-body {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* 10. UI / Nav / Button Labels (preset-krd2eu): 16px w500 */
+.type-ui {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* 11. Secondary / Meta Copy (preset-16u458q): 14px */
+.type-meta {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* 12. Chips / Tags / Durations / Eyebrows (preset-a4lqi5): 13px */
+.type-chip {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+
+.hs-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee animation + Scissor 10%/90% horizontal fade mask */
+@keyframes hs-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.hs-marquee-mask {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.hs-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hs-marquee var(--marquee-duration, 36s) linear infinite;
+}
+
+.hs-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-marquee-track {
+    animation: none;
+  }
+}

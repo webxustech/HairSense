@@ -1,0 +1,35 @@
+import { Suspense } from 'react';
+import { Outlet } from 'react-router-dom';
+import { Navbar } from './Navbar';
+import { Footer } from './Footer';
+
+export function RootLayout() {
+  return (
+    <div className="flex min-h-screen flex-col bg-hs-surface text-hs-indigo">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-[2px] focus:bg-hs-indigo focus:px-4 focus:py-2.5 focus:text-white"
+      >
+        Skip to main content
+      </a>
+
+      <Navbar />
+
+      <main id="main-content" className="flex-1">
+        <Suspense
+          fallback={
+            <div
+              className="min-h-[70vh] w-full bg-hs-surface"
+              aria-busy="true"
+              aria-label="Loading page"
+            />
+          }
+        >
+          <Outlet />
+        </Suspense>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
